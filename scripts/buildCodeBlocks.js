@@ -28,6 +28,7 @@ const createCopyButton = () => {
 	const button = document.createElement("button");
 	button.type = "button";
 	button.className = "copy-button";
+	button.ariaLabel = "Copy to clipboard";
 	button.dataset.tooltipCopy = "Copy to clipboard";
 	button.dataset.tooltipSuccess = "Copied";
 	button.dataset.tooltipFailed = "An error occurred";
