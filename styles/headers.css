@@ -26,8 +26,10 @@ h3 {
 	}
 }
 
-:is(h1, h2, h3)[data-initial-letter] {
-	translate: var(--offset-x, 0) 0; /* fix initial offset due to font inner spacing */
+h1, h2, h3, fieldset legend {
+	&[data-initial-letter] {
+		translate: var(--offset-x, 0) 0; /* fix initial offset due to font inner spacing */
+	}
 	&:is(
 		[data-initial-letter="B"],
 		[data-initial-letter="D"],
