@@ -8,3 +8,8 @@
 ::after {
 	box-sizing: border-box;
 }
+
+fieldset {
+	border: 0;
+	min-width: 0;
+}
