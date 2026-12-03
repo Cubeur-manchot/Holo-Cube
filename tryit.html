@@ -15,14 +15,150 @@
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/atom-one-dark.min.css">
 		<link rel="stylesheet" href="styles/codeBlocks.css">
 		<script type="module" src="scripts/buildCodeBlocks.js"></script>
+		<!-- color picker -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.1/dist/themes/classic.min.css">
+		<script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.1/dist/pickr.min.js"></script>
+		<!-- event listeners and Holo-Cube algorithm -->
+		<script type="module" src="scripts/tryit.js"></script>
 	</head>
 	<body class="counter" data-counter-tag="h2">
-		<h1 data-initial-letter="H">Holo-Cube - Try it yourself</h1>
-		<section class="card" aria-labelledby="instanciate-runner">
-			<h2 id="instanciate-runner" data-initial-letter="I">Instanciate the Runner object</h2>
-		</section>
-		<section class="card" aria-labelledby="run-sequences">
-			<h2 id="run-sequences" data-initial-letter="R">Run on one or multiple algorithms</h2>
-		</section>
+		<main>
+			<h1 data-initial-letter="H">Holo-Cube - Try it yourself</h1>
+			<section class="card" aria-labelledby="instantiate-runner">
+				<h2 id="instantiate-runner" data-initial-letter="I">Instantiate the Runner object</h2>
+				<div class="fields-and-code">
+					<form id="instantiate-runner-form" autocomplete="off" novalidate>
+						<h3 data-initial-letter="P">Puzzle</h3>
+						<div class="form-field">
+							<label for="puzzleSize">Puzzle size</label>
+							<input type="number" id="puzzleSize" placeholder="Puzzle size is required" value="3" min="1" step="1" required>
+						</div>
+						<div class="form-field">
+							<label for="stage">Stage</label>
+							<select id="stage">
+								<option value="" selected>None</option>
+								<optgroup label="Category 1">
+									<option>1LLL</option>
+									<option>CLL</option>
+								</optgroup>
+								<optgroup label="All the rest">
+									<option>CLS</option>
+									<option>CMLL</option>
+									<option>COLL</option>
+									<option>COLS</option>
+									<option>CPEOLL</option>
+									<option>Cross</option>
+									<option>ELL</option>
+									<option>ELS</option>
+									<option>EOLL</option>
+									<option>EOLR</option>
+									<option>EOLS</option>
+									<option>F2L</option>
+									<option>FB</option>
+									<option>FL</option>
+									<option>HLS</option>
+									<option>JTLE</option>
+									<option>L2C</option>
+									<option>L2E</option>
+									<option>L4C</option>
+									<option>LLEF</option>
+									<option>LSE</option>
+									<option>LSEP</option>
+									<option>MW</option>
+									<option>OCLL</option>
+									<option>OLL</option>
+									<option>OLLCP</option>
+									<option>OLS</option>
+									<option>PLL</option>
+									<option>SB</option>
+									<option>SV</option>
+									<option>VHLS</option>
+									<option>VLS</option>
+									<option>WV</option>
+									<option>ZBLL</option>
+									<option>ZBLS</option>
+									<option>ZZLL</option>
+								</optgroup>
+							</select>
+						</div>
+						<fieldset id="color-scheme">
+							<legend>Color scheme</legend>
+							<div class="color-picker" data-face="U"></div>
+							<div class="color-picker" data-face="L"></div>
+							<div class="color-picker" data-face="F"></div>
+							<div class="color-picker" data-face="R"></div>
+							<div class="color-picker" data-face="B"></div>
+							<div class="color-picker" data-face="D"></div>
+						</fieldset>
+						<h3 data-initial-letter="D">Drawing options</h3>
+						<div class="form-field">
+							<label for="view">View</label>
+							<select id="view">
+								<option value="plan" selected>Plan</option>
+								<option value="isometric">Isometric</option>
+							</select>
+						</div>
+						<fieldset id="image-dimensions">
+							<legend data-initial-letter="I">Image dimensions</legend>
+							<div class="form-field">
+								<label for="imageHeight">Height</label>
+								<input type="number" id="imageHeight" placeholder="px" value="100" min="0" step="any" required>
+							</div>
+							<div class="form-field">
+								<label for="imageWidth">Width</label>
+								<input type="number" id="imageWidth" placeholder="px" value="100" min="0" step="any" required>
+							</div>
+							<div class="form-field">
+								<label for="imageScale">Scale</label>
+								<input type="number" id="imageScale" placeholder="multiplier" value="1" min="0" step="any" required>
+							</div>
+						</fieldset>
+						<fieldset id="puzzle-dimensions">
+							<legend data-initial-letter="P">Puzzle dimensions</legend>
+							<div class="form-field">
+								<label for="puzzleHeight">Height</label>
+								<input type="number" id="puzzleHeight" placeholder="px" value="100" min="0" step="any" required>
+							</div>
+							<div class="form-field">
+								<label for="puzzleWidth">Width</label>
+								<input type="number" id="puzzleWidth" placeholder="px" value="100" min="0" step="any" required>
+							</div>
+							<div class="form-field">
+								<label for="puzzleScale">Scale</label>
+								<input type="number" id="puzzleScale" placeholder="multiplier" value="1" min="0" step="any" required>
+							</div>
+						</fieldset>
+						<h3 data-initial-letter="L">Logger</h3>
+						<div class="form-field">
+							<label for="verbosity">Verbosity</label>
+							<select id="verbosity">
+								<option value="0">0 - Disabled</option>
+								<option value="1">1 - Errors only</option>
+								<option value="2" selected>2 - General</option>
+								<option value="3">3 - Detailed</option>
+								<option value="4">4 - Debug</option>
+							</select>
+						</div>
+						<div class="form-field">
+							<label for="inOutput">Include logs in output</label>
+							<input type="checkbox" id="inOutput">
+						</div>
+					</form>
+					<div class="output-code">
+						<pre><code class="javascript">Lorem ipsum dolor sit amet.</code></pre>
+					</div>
+				</div>
+			</section>
+			<section class="card" aria-labelledby="run-sequences">
+				<h2 id="run-sequences" data-initial-letter="R">Run on one or multiple algorithms</h2>
+				<div class="fields-and-code">
+					<form id="run-sequences-form" autocomplete="off" novalidate>
+						<div class="output-code">
+							<pre><code>Lorem ipsum dolor sit amet.</code></pre>
+						</div>
+					</form>
+				</div>
+			</section>
+		</main>
 	</body>
 </html>
