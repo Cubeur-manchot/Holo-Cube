@@ -11,6 +11,19 @@ const createCodeBlock = () => {
 	return codeBlock;
 };
 
+const handleCopyButtonClick = async event => {
+	const button = event.currentTarget;
+	resetButtonFeedback(button);
+	try {
+		await navigator.clipboard.writeText(button.parentElement.querySelector("code").textContent);
+		button.classList.add("success");
+	} catch (error) {
+		console.error("Failed to copy text to clipboard: ", error);
+		button.classList.add("failed");
+	}
+	button.timeout = setTimeout(() => resetButtonFeedback(button), resetDelay);
+};
+
 const createCopyButton = () => {
 	const button = document.createElement("button");
 	button.type = "button";
@@ -18,18 +31,7 @@ const createCopyButton = () => {
 	button.dataset.tooltipCopy = "Copy to clipboard";
 	button.dataset.tooltipSuccess = "Copied";
 	button.dataset.tooltipFailed = "An error occurred";
-	button.addEventListener("click", async event => {
-		const button = event.currentTarget;
-		resetButtonFeedback(button);
-		try {
-			await navigator.clipboard.writeText(button.parentElement.querySelector("code").textContent);
-			button.classList.add("success");
-		} catch (error) {
-			console.error("Failed to copy text to clipboard: ", error);
-			button.classList.add("failed");
-		}
-		button.timeout = setTimeout(() => resetButtonFeedback(button), resetDelay);
-	});
+	button.addEventListener("click", handleCopyButtonClick);
 	return button;
 };
 
