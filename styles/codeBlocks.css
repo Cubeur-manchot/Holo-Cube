@@ -15,6 +15,7 @@
 .code-block pre {
 	margin: 0;
 	font-size: 0.875rem;
+	overflow-x: auto;
 }
 
 .code-block code.hljs {
