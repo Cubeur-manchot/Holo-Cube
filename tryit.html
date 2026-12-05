@@ -8,6 +8,7 @@
 		<link rel="stylesheet" href="styles/reset.css">
 		<link rel="stylesheet" href="styles/style.css">
 		<link rel="stylesheet" href="styles/headers.css">
+		<link rel="stylesheet" href="styles/forms.css">
 		<!-- code blocks -->
 		<link rel="modulepreload" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/es/core.min.js">
 		<link rel="modulepreload" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/es/languages/javascript.min.js">
@@ -152,11 +153,14 @@
 			<section class="card" aria-labelledby="run-sequences">
 				<h2 id="run-sequences" data-initial-letter="R">Run on one or multiple algorithms</h2>
 				<div class="fields-and-code">
-					<form id="run-sequences-form" autocomplete="off" novalidate>
-						<div class="output-code">
-							<pre><code>Lorem ipsum dolor sit amet.</code></pre>
+					<form id="instantiate-runner-form" autocomplete="off" novalidate>
+						<div class="form-field">
+							<label for="moveSequences">Move sequences</label>
+							<textarea id="moveSequences" placeholder="R U R' U'"></textarea>
 						</div>
 					</form>
+					<div class="output-code">
+					</div>
 				</div>
 			</section>
 		</main>

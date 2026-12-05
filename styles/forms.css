@@ -1,0 +1,17 @@
+textarea {
+	vertical-align: top;
+	resize: none;
+	border: 1px solid;
+	border-radius: 10px;
+	box-sizing: content-box;
+	padding-block: 0.5em;
+	min-height: 2lh;
+	max-height: 10lh;
+	padding-inline: 0.75em;
+	field-sizing: content;
+	font: inherit;
+	&::placeholder {
+		color: inherit;
+		opacity: 0.6;
+	}
+}
