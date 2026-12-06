@@ -103,3 +103,8 @@
 		opacity var(--fade-duration),
 		content var(--fade-duration);
 }
+
+/* Highlight.js overrides */
+.hljs-comment {
+	color: #939aa7;
+}
