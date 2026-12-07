@@ -5,15 +5,17 @@ import highlighter from "./highlighter.js";
 const handleInstantiateRunnerFormChange = event => {
 };
 
+const moveSequences = document.getElementById("moveSequences");
+
 const handleRunSequencesFormChange = event => {
 	// get form values
-	const moveSequences = document.getElementById("moveSequences").value.split("\n");
+	const moveSequencesValue = moveSequences.value.split("\n");
 	// write code
 	const code = event.target.closest(".form-and-code").querySelector(".output-code pre code");
-	const outputCode = `const result = runner.run(${JSON.stringify(moveSequences.length === 1 ? moveSequences[0] : moveSequences)});`;
 	code.textContent = outputCode;
 	delete code.dataset.highlighted;
 	highlighter.highlightElement(code);
+	const outputCode = `const result = runner.run(${JSON.stringify(moveSequencesValue.length === 1 ? moveSequencesValue[0] : moveSequencesValue)});`;
 };
 
 /* event listeners */
