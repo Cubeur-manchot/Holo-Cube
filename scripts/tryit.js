@@ -21,5 +21,8 @@ const handleRunSequencesFormChange = event => {
 /* event listeners */
 
 document.addEventListener("submit", event => event.preventDefault());
+
 document.getElementById("instantiate-runner-form").addEventListener("change", handleInstantiateRunnerFormChange);
+
 document.getElementById("run-sequences-form").addEventListener("change", handleRunSequencesFormChange);
+handleRunSequencesFormChange(); // set initial value before user updates
