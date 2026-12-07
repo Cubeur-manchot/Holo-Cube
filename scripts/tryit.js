@@ -6,16 +6,16 @@ const handleInstantiateRunnerFormChange = event => {
 };
 
 const moveSequences = document.getElementById("moveSequences");
+const runSequencesOutputCode = document.getElementById("run-sequences-form").closest(".form-and-code").querySelector(".output-code code");
 
 const handleRunSequencesFormChange = event => {
 	// get form values
 	const moveSequencesValue = moveSequences.value.split("\n");
 	// write code
-	const code = event.target.closest(".form-and-code").querySelector(".output-code pre code");
-	code.textContent = outputCode;
-	delete code.dataset.highlighted;
-	highlighter.highlightElement(code);
 	const outputCode = `const result = runner.run(${JSON.stringify(moveSequencesValue.length === 1 ? moveSequencesValue[0] : moveSequencesValue)});`;
+	runSequencesOutputCode.textContent = outputCode;
+	delete runSequencesOutputCode.dataset.highlighted;
+	highlighter.highlightElement(runSequencesOutputCode);
 };
 
 /* event listeners */
