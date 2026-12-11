@@ -15,7 +15,9 @@
 [data-initial-letter="P"],
 [data-initial-letter="R"],
 [data-initial-letter="U"] {
+	&, .form-field:has(&) {
 		--offset-x: -0.08em;
+	}
 }
 
 [data-initial-letter="C"],
@@ -23,11 +25,17 @@
 [data-initial-letter="O"],
 [data-initial-letter="Q"],
 [data-initial-letter="S"] {
+	&, .form-field:has(&) {
 		--offset-x: -0.04em;
+	}
 }
 
 /* apply the offset */
 
 :is(h1, h2, h3, fieldset legend)[data-initial-letter] {
 	translate: var(--offset-x, 0) 0;
+}
+
+.form-field:has([data-initial-letter]) label {
+	translate: calc(var(--offset-x, 0) * -1 / var(--label-font-size-ratio, 1)) 0;
 }
