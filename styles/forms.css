@@ -7,26 +7,36 @@
 	position: relative;
 }
 
-textarea {
+textarea, input[type=number] {
 	vertical-align: top;
-	resize: none;
 	border: 1px solid;
 	border-radius: var(--field-border-radius);
 	box-sizing: content-box;
 	padding-block: var(--field-padding-block);
-	min-height: 2lh;
-	max-height: 10lh;
-	field-sizing: content;
 	padding-inline: var(--field-padding-inline);
 	width: stretch;
 	font: inherit;
 	color: inherit;
+	&:focus-visible {
+		outline-color: currentColor;
+	}
+}
+
+textarea {
+	resize: none;
+	min-height: 2lh;
+	max-height: 10lh;
+	field-sizing: content;
 	&::placeholder {
 		color: inherit;
 		opacity: 0.6;
 	}
-	&:focus-visible {
-		outline-color: currentColor;
+}
+
+input[type=number] {
+	appearance: textfield; /* Firefox */
+	&::-webkit-inner-spin-button, &::-webkit-outer-spin-button {
+		appearance: none; /* Chrome, Edge, Safari */
 	}
 }
 
