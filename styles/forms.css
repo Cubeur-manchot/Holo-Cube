@@ -5,16 +5,16 @@
 	--label-padding-inline: 0.25rem;
 	--label-font-size-ratio: 0.75;
 	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 textarea, input[type=number] {
-	vertical-align: top;
 	border: 1px solid;
 	border-radius: var(--field-border-radius);
 	box-sizing: content-box;
 	padding-block: var(--field-padding-block);
 	padding-inline: var(--field-padding-inline);
-	width: stretch;
 	font: inherit;
 	color: inherit;
 	&:focus-visible {
