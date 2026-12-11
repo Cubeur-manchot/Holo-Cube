@@ -67,3 +67,13 @@ p, li {
 	padding: 1.5rem;
 	text-box: trim-both cap text;
 }
+
+.form-and-code {
+	margin-top: 0.5rem;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1.5rem;
+	& .output-code .code-block {
+		margin-top: 0;
+	}
+}
