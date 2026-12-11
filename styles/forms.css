@@ -1,17 +1,43 @@
+.form-field {
+	--field-padding-inline: 1rem;
+	--field-padding-block: 0.5rem;
+	--field-border-radius: 10px;
+	--label-padding-inline: 0.25rem;
+	--label-font-size-ratio: 0.75;
+	position: relative;
+}
+
 textarea {
 	vertical-align: top;
 	resize: none;
 	border: 1px solid;
-	border-radius: 10px;
+	border-radius: var(--field-border-radius);
 	box-sizing: content-box;
-	padding-block: 0.5em;
+	padding-block: var(--field-padding-block);
 	min-height: 2lh;
 	max-height: 10lh;
-	padding-inline: 0.75em;
 	field-sizing: content;
+	padding-inline: var(--field-padding-inline);
+	width: stretch;
 	font: inherit;
+	color: inherit;
 	&::placeholder {
 		color: inherit;
 		opacity: 0.6;
 	}
+	&:focus-visible {
+		outline-color: currentColor;
+	}
+}
+
+label {
+	position: absolute;
+	z-index: 1;
+	top: -0.5lh;
+	left: calc(var(--field-padding-inline) - var(--label-padding-inline));
+	padding-inline: var(--label-padding-inline);
+	background: var(--background-color, white);
+	font-size: calc(var(--label-font-size-ratio) * 1rem);
+	line-height: 1;
+	pointer-events: none;
 }
