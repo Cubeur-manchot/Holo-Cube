@@ -1,3 +1,30 @@
+form {
+	display: grid;
+	--form-gap: 1rem;
+	gap: var(--form-gap);
+	container-name: form;
+	container-type: inline-size;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+form > h3:not(:first-child) {
+	margin-top: 1rem;
+}
+
+fieldset {
+	display: grid;
+	gap: var(--form-gap);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	@container form (width < 20rem) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+legend {
+	font-weight: 500;
+	margin-bottom: calc(var(--form-gap) / 2);
+}
+
 .form-field {
 	--field-padding-inline: 1rem;
 	--field-padding-block: 0.5rem;
