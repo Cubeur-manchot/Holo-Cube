@@ -17,7 +17,7 @@ class SvgDrawer {
 	createNode = (type, fields) => {
 		let node = this.document.createElementNS("http://www.w3.org/2000/svg", type);
 		for (let property in fields) {
-			node.setAttributeNS(null, property, fields[property]);
+			node.setAttribute(property, fields[property]);
 		}
 		return node;
 	};
