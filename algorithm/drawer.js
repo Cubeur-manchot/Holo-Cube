@@ -87,7 +87,7 @@ class SvgDrawer {
 		svgElement.setAttribute("fill", fillingColor.getRgbHex6());
 		let alpha = fillingColor.getAlpha();
 		if (alpha !== 1) {
-			svgElement.setAttribute(["fill-opacity"], alpha);
+			svgElement.setAttribute("fill-opacity", alpha);
 		}
 	};
 }
