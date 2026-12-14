@@ -726,7 +726,7 @@ class DrawingOptionsRunnerInput {
 		this.runner.logger.detailedLog(`Property drawingOptions.${propertyName} was not provided, using default value ${DrawingOptionsRunnerInput.defaultDrawingOptions[propertyName]}.`);
 	};
 	setDocumentFromDefault = () => {
-		if (document) {
+		if (typeof document !== "undefined") {
 			this.runner.logger.detailedLog("Property drawingOptions.document was not provided, using default document for SVG creation.");
 			this.document = document;
 		} else {
