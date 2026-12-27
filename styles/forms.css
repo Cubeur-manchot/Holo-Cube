@@ -5,6 +5,7 @@ form {
 	container-name: form;
 	container-type: inline-size;
 	grid-template-columns: minmax(0, 1fr);
+	--form-background-color: var(--background-color, Canvas);
 }
 
 form > h3:not(:first-child) {
@@ -36,7 +37,7 @@ legend {
 	grid-template-columns: minmax(0, 1fr);
 }
 
-textarea, input[type=number] {
+textarea, input[type=number], select {
 	border: 1px solid;
 	border-radius: var(--field-border-radius);
 	box-sizing: content-box;
@@ -44,6 +45,7 @@ textarea, input[type=number] {
 	padding-inline: var(--field-padding-inline);
 	font: inherit;
 	color: inherit;
+    background-color: transparent;
 	&:focus-visible {
 		outline-color: currentColor;
 	}
@@ -73,7 +75,7 @@ label {
 	top: -0.5lh;
 	left: calc(var(--field-padding-inline) - var(--label-padding-inline));
 	padding-inline: var(--label-padding-inline);
-	background: var(--background-color, white);
+	background-color: var(--form-background-color);
 	font-size: calc(var(--label-font-size-ratio) * 1rem);
 	line-height: 1;
 	pointer-events: none;
