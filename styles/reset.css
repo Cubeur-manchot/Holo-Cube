@@ -13,3 +13,16 @@ fieldset {
 	border: 0;
 	min-width: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+	*, ::before, ::after {
+		transition-duration: 0s !important;
+	}
+	::picker(select), select::picker-icon {
+		transition-duration: 0s !important;
+	}
+}
+
+:root {
+	interpolate-size: allow-keywords;
+}

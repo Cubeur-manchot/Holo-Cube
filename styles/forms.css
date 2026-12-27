@@ -36,23 +36,24 @@ legend {
 	--field-border-radius: 10px;
 	--label-padding-inline: 0.25rem;
 	--label-font-size-ratio: 0.75;
+	--picker-padding: 0.25rem;
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 }
 
-textarea, input[type=number], select {
+.form-field :focus-visible {
+	outline-color: currentColor;
+}
+
+textarea, input[type=number], select, ::picker(select) {
 	border: 1px solid;
 	border-radius: var(--field-border-radius);
-	box-sizing: content-box;
 	padding-block: var(--field-padding-block);
 	padding-inline: var(--field-padding-inline);
 	font: inherit;
 	color: inherit;
-    background-color: transparent;
-	&:focus-visible {
-		outline-color: currentColor;
-	}
+	background-color: transparent;
 }
 
 /* textareas */
@@ -61,6 +62,7 @@ textarea {
 	resize: none;
 	min-height: 2lh;
 	max-height: 10lh;
+	box-sizing: content-box;
 	field-sizing: content;
 	&::placeholder {
 		color: inherit;
@@ -74,6 +76,82 @@ input[type=number] {
 	appearance: textfield; /* Firefox */
 	&::-webkit-inner-spin-button, &::-webkit-outer-spin-button {
 		appearance: none; /* Chrome, Edge, Safari */
+	}
+}
+
+/* selects */
+
+select, ::picker(select) {
+	appearance: base-select;
+}
+
+select {
+	cursor: pointer;
+	justify-content: space-between;
+	&::picker-icon, & option:checked::checkmark {
+		content: "";
+		margin-left: 0;
+		aspect-ratio: 1;
+		background-color: currentColor;
+		mask-position: center;
+		mask-size: contain;
+		mask-repeat: no-repeat;
+	}
+	&::picker-icon {
+		width: 0.75rem;
+		mask-image: url("../images/chevron.svg");
+		transition: rotate 0.2s;
+	}
+	&:open::picker-icon {
+		rotate: -180deg;
+	}
+}
+
+::picker(select) {
+	margin-block: 0;
+	padding: var(--picker-padding);
+	background-color: var(--form-background-color);
+	scrollbar-color: alpha(from currentColor / 40%) transparent;
+	max-height: 450px;
+	box-shadow:
+		0px 4px 3px 0px alpha(from currentColor / 5%),
+		0px -4px 3px 0px alpha(from currentColor / 5%),
+		0px 6px 10px 0px alpha(from currentColor / 10%),
+		0px -6px 10px 0px alpha(from currentColor / 10%);
+	opacity: 0;
+	--transition-duration: 150ms;
+	transition:
+		opacity var(--transition-duration),
+		margin-block var(--transition-duration),
+		overlay var(--transition-duration) allow-discrete,
+		display var(--transition-duration) allow-discrete;
+}
+
+::picker(select):popover-open {
+	opacity: 1;
+	margin-block: 0.25rem;
+	@starting-style {
+		opacity: 0;
+		margin-block: 0;
+	}
+}
+
+option {
+	padding-block: calc(var(--field-padding-block) - var(--picker-padding));
+	padding-inline: calc(var(--field-padding-inline) - var(--picker-padding));
+	border-radius: calc(var(--field-border-radius) / 2);
+	justify-content: space-between;
+	&:checked {
+		font-weight: 500;
+		background-color: alpha(from currentColor / 5%);
+	}
+	&::checkmark {
+		order: 1;
+		width: 1rem;
+		mask-image: url("../images/checkmark.svg");
+	}
+	&:hover, &:focus-visible {
+		background-color: alpha(from currentColor / 10%);
 	}
 }
 
