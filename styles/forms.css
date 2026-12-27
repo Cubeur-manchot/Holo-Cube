@@ -12,6 +12,8 @@ form > h3:not(:first-child) {
 	margin-top: 1rem;
 }
 
+/* fieldsets */
+
 fieldset {
 	display: grid;
 	gap: var(--form-gap);
@@ -25,6 +27,8 @@ legend {
 	font-weight: 500;
 	margin-bottom: calc(var(--form-gap) / 2);
 }
+
+/* fields */
 
 .form-field {
 	--field-padding-inline: 1rem;
@@ -51,6 +55,8 @@ textarea, input[type=number], select {
 	}
 }
 
+/* textareas */
+
 textarea {
 	resize: none;
 	min-height: 2lh;
@@ -62,12 +68,16 @@ textarea {
 	}
 }
 
+/* numeric inputs */
+
 input[type=number] {
 	appearance: textfield; /* Firefox */
 	&::-webkit-inner-spin-button, &::-webkit-outer-spin-button {
 		appearance: none; /* Chrome, Edge, Safari */
 	}
 }
+
+/* labels */
 
 label {
 	position: absolute;
