@@ -21,7 +21,7 @@ fieldset {
 	@container form (width < 20rem) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	& legend {
+	& > legend {
 		margin-bottom: calc(var(--form-gap) / 2);
 	}
 }
