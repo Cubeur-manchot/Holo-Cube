@@ -21,11 +21,13 @@ fieldset {
 	@container form (width < 20rem) {
 		grid-template-columns: minmax(0, 1fr);
 	}
+	& legend {
+		margin-bottom: calc(var(--form-gap) / 2);
+	}
 }
 
 legend {
 	font-weight: 500;
-	margin-bottom: calc(var(--form-gap) / 2);
 }
 
 /* fields */
@@ -136,9 +138,16 @@ select {
 	}
 }
 
-option {
+optgroup legend {
 	padding-block: calc(var(--field-padding-block) - var(--picker-padding));
 	padding-inline: calc(var(--field-padding-inline) - var(--picker-padding));
+	cursor: not-allowed;
+}
+
+option {
+	padding-block: calc(var(--field-padding-block) - var(--picker-padding));
+	padding-left: calc(2 * var(--field-padding-inline) - var(--picker-padding));
+	padding-right: calc(var(--field-padding-inline) - var(--picker-padding));
 	border-radius: calc(var(--field-border-radius) / 2);
 	justify-content: space-between;
 	&:checked {
