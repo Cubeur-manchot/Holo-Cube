@@ -2,28 +2,28 @@
 
 class ColorCollection {
 	static transparent = "#00000000";
-	static blank       = "#404040FF";
-	static white       = "#FFFFFFFF";
-	static black       = "#000000FF";
-	static green       = "#00D800FF";
-	static red         = "#FF0000FF";
-	static yellow      = "#FFFF00FF";
-	static orange      = "#FF7F00FF";
-	static blue        = "#0000FFFF";
-	static grey        = "#999999FF";
-	static lightGreen  = "#77EE00FF";
-	static purple      = "#8811FFFF";
-	static lightYellow = "#FFFFBBFF";
-	static lightBlue   = "#88DDFFFF";
-	static brown       = "#FF8833FF";
-	static pink        = "#FF99FFFF";
+	static blank       = "#404040";
+	static white       = "#FFFFFF";
+	static black       = "#000000";
+	static green       = "#00D800";
+	static red         = "#FF0000";
+	static yellow      = "#FFFF00";
+	static orange      = "#FF7F00";
+	static blue        = "#0000FF";
+	static grey        = "#999999";
+	static lightGreen  = "#77EE00";
+	static purple      = "#8811FF";
+	static lightYellow = "#FFFFBB";
+	static lightBlue   = "#88DDFF";
+	static brown       = "#FF8833";
+	static pink        = "#FF99FF";
 	static aliases = new Map([
-		["white",       ColorCollection.white],       ["w ", ColorCollection.white],
-		["green",       ColorCollection.green],       ["g ", ColorCollection.green],
-		["red",         ColorCollection.red],         ["r ", ColorCollection.red],
-		["yellow",      ColorCollection.yellow],      ["y ", ColorCollection.yellow],
-		["blue",        ColorCollection.blue],        ["b ", ColorCollection.blue],
-		["orange",      ColorCollection.orange],      ["o ", ColorCollection.orange],
+		["white",       ColorCollection.white],       ["w",  ColorCollection.white],
+		["green",       ColorCollection.green],       ["g",  ColorCollection.green],
+		["red",         ColorCollection.red],         ["r",  ColorCollection.red],
+		["yellow",      ColorCollection.yellow],      ["y",  ColorCollection.yellow],
+		["blue",        ColorCollection.blue],        ["b",  ColorCollection.blue],
+		["orange",      ColorCollection.orange],      ["o",  ColorCollection.orange],
 		["transparent", ColorCollection.transparent], ["t" , ColorCollection.transparent],
 		["blank",       ColorCollection.blank],       ["bk", ColorCollection.blank],
 		["black",       ColorCollection.black],       ["bl", ColorCollection.black],
@@ -40,115 +40,51 @@ class ColorCollection {
 // Represents the information of a color, including opacity.
 
 class Color {
-	static isKnownColor = colorString => {
-		return ColorCollection.aliases.has(colorString);
+	static checkFormat = colorString => new Color(colorString).isValid();
+	static #isKnownColor = colorString => ColorCollection.aliases.has(colorString);
+	static #getKnownColorHex = colorString => ColorCollection.aliases.get(colorString);
+	static #isHex = colorString => /^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(colorString);
+	static #isRgb = colorString => /^rgba?\( *\d+ *, *\d+ *, *\d+ *(?:, *[0-1](?:\.\d+) *)?\)$/.test(colorString);
+	static equals = (colorString1, colorString2) => {
+		const color1 = new Color(colorString1);
+		const color2 = new Color(colorString2);
+		return color1.isValid() && color2.isValid() && color1.r === color2.r && color1.g === color2.g && color1.b === color2.b && color1.a === color2.a;
 	};
-	static getKnownColorString = color =>
-		ColorCollection.get(color.getRgbHex8());
-	static checkFormat = colorString => {
-		return Color.isHex6(colorString)
-			|| Color.isHex8(colorString)
-			|| Color.isHex3(colorString)
-			|| Color.isRgb(colorString)
-			|| Color.isRgba(colorString)
-			|| Color.isKnownColor(colorString);
-	};
-	static isHex6 = colorString => {
-		return /^#[0-9a-f]{6}$/i.test(colorString);
-	};
-	static isHex8 = colorString => {
-		return /^#[0-9a-f]{8}$/i.test(colorString);
-	};
-	static isHex3 = colorString => {
-		return /^#[0-9a-f]{3}$/i.test(colorString);
-	};
-	static isRgb = colorString => {
-		if(!/^rgb\( *\d+ *, *\d+ *, *\d+ *\)$/.test(colorString)) {
-			return false;
-		}
-		for (let rgbValue of colorString.match(/\d+/)) {
-			if (parseInt(rgbValue) > 255) {
-				return false;
-			}
-		}
-		return true;
-	};
-	static isRgba = colorString => {
-		if(!/^rgba\( *\d+ *, *\d+ *, *\d+ *, *([0-1]|0?\.\d+) *\)$/.test(colorString)) {
-			return false;
-		}
-		let rgbValues = colorString.replace(/ /g, "").replace(/^.*\(/, "").replace(")", "").split(",");
-		for (let rgbIndex of [0, 1, 2]) {
-			if (parseInt(rgbValues[rgbIndex]) > 255) {
-				return false;
-			}
-		}
-		return true;
-	};
-	static blank = new Color("blank");
+	static blank = Object.freeze(new Color("blank"));
 	constructor(colorString) {
-		if (Color.isHex6(colorString)) {
-			this.setFromRgbHex6(colorString);
-		} else if (Color.isHex8(colorString)) {
-			this.setFromRgbHex8(colorString);
-		} else if (Color.isHex3(colorString)) {
-			this.setFromRgbHex3(colorString);
-		} else if (Color.isRgb(colorString)) {
-			this.setFromRgb(colorString);
-		} else if (Color.isRgba(colorString)) {
-			this.setFromRgba(colorString);
-		} else if (Color.isKnownColor(colorString)) {
-			this.setFromRgbHex8(ColorCollection.aliases.get(colorString));
+		if (Color.#isKnownColor(colorString)) {
+			this.#setFromHex(Color.#getKnownColorHex(colorString));
+		} else if (Color.#isHex(colorString)) {
+			this.#setFromHex(colorString);
+		} else if (Color.#isRgb(colorString)) {
+			this.#setFromRgb(colorString);
 		}
-	};
-	setFromRgbHex6 = rgbHex6 => {
-		this.r = parseInt(rgbHex6.substr(1, 2), 16);
-		this.g = parseInt(rgbHex6.substr(3, 2), 16);
-		this.b = parseInt(rgbHex6.substr(5, 2), 16);
-		this.a = 1;
-	};
-	getRgbHex6 = () => {
-		return "#"
-			+ (this.r <= 15 ? "0" : "") + this.r.toString(16)
-			+ (this.g <= 15 ? "0" : "") + this.g.toString(16)
-			+ (this.b <= 15 ? "0" : "") + this.b.toString(16);
-	};
-	setFromRgbHex8 = rgbHex8 => {
-		this.r = parseInt(rgbHex8.substr(1, 2), 16);
-		this.g = parseInt(rgbHex8.substr(3, 2), 16);
-		this.b = parseInt(rgbHex8.substr(5, 2), 16);
-		this.a = parseInt(rgbHex8.substr(7, 2), 16) / 255;
-	};
-	setFromRgbHex3 = rgbHex3 => {
-		this.r = 17 * parseInt(rgbHex3[1]);
-		this.g = 17 * parseInt(rgbHex3[2]);
-		this.b = 17 * parseInt(rgbHex3[3]);
-		this.a = 1;
-	};
-	getRgbHex = () => {
-		return "#"
-			+ (this.r < 16 ? "0" : "") + this.r.toString(16)
-			+ (this.g < 16 ? "0" : "") + this.g.toString(16)
-			+ (this.b < 16 ? "0" : "") + this.b.toString(16)
-			+ (this.a === 1 ? "" : (this.a <= 15 / 255 ? "0" : "") + (this.a * 255).toString(16));
-	};
-	getAlpha = () => {
+	}
+	isValid() {
+		return this.r >= 0 && this.r <= 255
+			&& this.g >= 0 && this.g <= 255
+			&& this.b >= 0 && this.b <= 255
+			&& this.a >= 0 && this.a <= 1;
+	}
+	getAlpha() {
 		return this.a;
-	};
-	setFromRgb = rgbHex3 => {
-		[this.r, this.g, this.b] = colorString.match(/\d+/g);
-		this.a = 1;
-	};
-	setFromRgba = rgba => {
-		let numbers = colorString.replace(/^.*\(/g, "").replace(/\).*$/g, "").replace(/\s+/g, "").split(",");
-		this.r = parseInt(numbers[0]);
-		this.g = parseInt(numbers[1]);
-		this.b = parseInt(numbers[2]);
-		this.a = parseFloat(numbers[3]);
-	};
-	getRgba = () => {
-		return `rgba(${this.r ?? 0}, ${this.g ?? 0}, ${this.b ?? 0}, ${this.a ?? 0})`;
-	};
+	}
+	getRgbHex() {
+		return `#${this.r.toString(16).padStart(2, "0")}${this.g.toString(16).padStart(2, "0")}${this.b.toString(16).padStart(2, "0")}${this.a === 1 ? "" : Math.round(this.a * 255).toString(16).padStart(2, "0")}`;
+	}
+	#setFromHex(colorString) {
+		this.r = parseInt(colorString.slice(1, 3), 16);
+		this.g = parseInt(colorString.slice(3, 5), 16);
+		this.b = parseInt(colorString.slice(5, 7), 16);
+		this.a = colorString.length === 9 ? parseInt(colorString.slice(7), 16) / 255 : 1;
+	}
+	#setFromRgb(colorString) {
+		const [r, g, b, a = 1] = colorString.match(/\d+(\.\d+)?/g)
+		this.r = parseInt(r);
+		this.g = parseInt(g);
+		this.b = parseInt(b);
+		this.a = parseFloat(a);
+	}
 }
 
 export {Color, ColorCollection};
