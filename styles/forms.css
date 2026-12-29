@@ -166,7 +166,7 @@ option {
 
 /* labels */
 
-label {
+.form-field label {
 	position: absolute;
 	z-index: 1;
 	top: -0.5lh;
@@ -176,4 +176,63 @@ label {
 	font-size: calc(var(--label-font-size-ratio) * 1rem);
 	line-height: 1;
 	pointer-events: none;
+}
+
+/* color scheme */
+
+#color-scheme {
+	display: grid;
+	grid-template-columns: repeat(4, auto);
+	justify-content: start;
+	gap: 5px;
+}
+
+.color-swatch {
+	width: 40px;
+	aspect-ratio: 1;
+	border-radius: 5px;
+	overflow: hidden;
+	display: grid;
+	box-shadow:
+		0px 2px 3px 0px alpha(from currentColor / 5%),
+		0px -2px 3px 0px alpha(from currentColor / 5%),
+		0px 3px 5px 0px alpha(from currentColor / 10%),
+		0px -3px 5px 0px alpha(from currentColor / 10%);
+	&:has([data-face=U], [data-face=D]) {
+		grid-column: 2;
+	}
+	&:has([data-face=L], [data-face=F], [data-face=R], [data-face=B]) {
+		grid-row: 2;
+	}
+	&:has(button:focus-visible) {
+		outline: 2px solid currentColor;
+	}
+}
+
+.clr-field::after {
+	content: attr(data-face);
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	font-weight: bold;
+	color: contrast-color(currentColor);
+	pointer-events: none;
+}
+
+.clr-field button {
+	inset: 0;
+	width: 100%;
+	transform: none;
+	&::after {
+		box-shadow: none;
+	}
+}
+
+.colorPicker {
+	position: absolute;
+	inset: 0;
+	border-width: 0;
+	opacity: 0; /* hides the color values */
+	cursor: pointer;
 }

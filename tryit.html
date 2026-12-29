@@ -4,25 +4,31 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Holo-Cube - Try it yourself</title>
+
+		<!-- color pickers (Coloris.js) --> 
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@melloware/coloris@0.26.0/dist/coloris.min.css">
+		<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@melloware/coloris@0.26.0/dist/esm/coloris.min.js">
+		<script type="module" src="scripts/buildColorPickers.js"></script>
+
 		<!-- styles (except code blocks) -->
 		<link rel="stylesheet" href="styles/reset.css">
 		<link rel="stylesheet" href="styles/style.css">
 		<link rel="stylesheet" href="styles/initialLetter.css">
 		<link rel="stylesheet" href="styles/headers.css">
 		<link rel="stylesheet" href="styles/forms.css">
-		<!-- code blocks -->
+
+		<!-- code blocks (Highlight.js) -->
 		<link rel="modulepreload" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/es/core.min.js">
 		<link rel="modulepreload" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/es/languages/javascript.min.js">
 		<link rel="modulepreload" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/es/languages/xml.min.js">
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/atom-one-dark.min.css">
-		<link rel="stylesheet" href="styles/codeBlocks.css">
 		<link rel="modulepreload" href="scripts/highlighter.js">
+		<link rel="stylesheet" href="styles/codeBlocks.css">
 		<script type="module" src="scripts/buildCodeBlocks.js"></script>
-		<!-- color picker -->
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.1/dist/themes/classic.min.css">
-		<script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.1/dist/pickr.min.js"></script>
+
 		<!-- event listeners and Holo-Cube algorithm -->
 		<script type="module" src="scripts/tryit.js"></script>
+		<link rel="modulepreload" href="https://cubeur-manchot.github.io/Holo-Cube/bundles/holo-cube-algorithm.module.js">
 	</head>
 	<body>
 		<main class="counter" data-counter-tag="h2">
@@ -100,12 +106,12 @@
 						</div>
 						<fieldset id="color-scheme">
 							<legend>Color scheme</legend>
-							<div class="color-picker" data-face="U"></div>
-							<div class="color-picker" data-face="L"></div>
-							<div class="color-picker" data-face="F"></div>
-							<div class="color-picker" data-face="R"></div>
-							<div class="color-picker" data-face="B"></div>
-							<div class="color-picker" data-face="D"></div>
+							<div class="color-swatch"><input type="text" class="colorPicker" data-face="U" data-initial-color="white"></div>
+							<div class="color-swatch"><input type="text" class="colorPicker" data-face="L" data-initial-color="orange"></div>
+							<div class="color-swatch"><input type="text" class="colorPicker" data-face="F" data-initial-color="green"></div>
+							<div class="color-swatch"><input type="text" class="colorPicker" data-face="R" data-initial-color="red"></div>
+							<div class="color-swatch"><input type="text" class="colorPicker" data-face="B" data-initial-color="blue"></div>
+							<div class="color-swatch"><input type="text" class="colorPicker" data-face="D" data-initial-color="yellow"></div>
 						</fieldset>
 						<h3 data-initial-letter="D">Drawing options</h3>
 						<div class="form-field">
