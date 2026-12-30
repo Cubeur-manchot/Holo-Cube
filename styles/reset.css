@@ -26,3 +26,7 @@ fieldset {
 :root {
 	interpolate-size: allow-keywords;
 }
+
+:disabled {
+	cursor: not-allowed;
+}

@@ -39,13 +39,22 @@ legend {
 	--label-padding-inline: 0.25rem;
 	--label-font-size-ratio: 0.75;
 	--picker-padding: 0.25rem;
-	position: relative;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-}
-
-.form-field :focus-visible {
-	outline-color: currentColor;
+	&:has(input[type=checkbox]) {
+		display: flex;
+		align-items: center;
+		gap: var(--form-gap);
+		& :focus-visible {
+			outline-color: transparent;
+		}
+	}
+	&:not(:has(input[type=checkbox])) {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		& :focus-visible {
+			outline-color: currentColor;
+		}
+	}
 }
 
 textarea, input[type=number], select, ::picker(select) {
@@ -78,6 +87,73 @@ input[type=number] {
 	appearance: textfield; /* Firefox */
 	&::-webkit-inner-spin-button, &::-webkit-outer-spin-button {
 		appearance: none; /* Chrome, Edge, Safari */
+	}
+}
+
+/* checkboxes/toggles */
+
+input[type=checkbox][role=switch] {
+	/* parameters */
+	--toggle-thumb-size: 1.25rem;
+	--toggle-accent-color: #1976d2;
+	--toggle-thumb-base-halo-intensity: 40%;
+	--toggle-thumb-extended-halo-intensity: 20%;
+	/* utilities */
+	--toggle-thumb-overflow: calc(0.15 * var(--toggle-thumb-size));
+	&:checked {
+		--toggle-highlight-color: var(--toggle-accent-color);
+	}
+	&:not(:checked) {
+		--toggle-highlight-color: hsl(0 0 40);
+	}
+	--toggle-thumb-base-halo-color: alpha(from var(--toggle-highlight-color) / var(--toggle-thumb-base-halo-intensity));
+	--toggle-thumb-extended-halo-color: alpha(from var(--toggle-highlight-color) / var(--toggle-thumb-extended-halo-intensity));
+	--toggle-thumb-base-shadow: 0 1px 5px var(--toggle-thumb-base-halo-color);
+	--toggle-thumb-extended-shadow: 0 0 0 calc(0.4 * var(--toggle-thumb-size)) var(--toggle-thumb-extended-halo-color);
+	--toggle-track-color: hsl(from var(--toggle-highlight-color) h s calc((100 + l) / 2));
+	/* track */
+	appearance: none;
+	display: flex;
+	align-items: center;
+	width: calc(1.7 * var(--toggle-thumb-size));
+	height: calc(0.7 * var(--toggle-thumb-size));
+	margin: var(--toggle-thumb-overflow);
+	border-radius: 100vh;
+	background-color: var(--toggle-track-color);
+	transition: background-color 150ms;
+	/* thumb */
+	&::before {
+		content: "";
+		width: var(--toggle-thumb-size);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		margin-left: calc(-1 * var(--toggle-thumb-overflow));
+		box-shadow: var(--toggle-thumb-base-shadow);
+		transition: translate 150ms, background-color 150ms, box-shadow 150ms;
+	}
+	&:checked::before {
+		translate: 100% 0;
+		background-color: var(--toggle-highlight-color);
+	}
+	&:not(:checked)::before {
+		background-color: white;
+	}
+	&:is(:enabled:hover, :focus-visible)::before {
+		box-shadow: var(--toggle-thumb-base-shadow), var(--toggle-thumb-extended-shadow);
+	}
+	/* enlarged clickable area */
+	position: relative;
+	&::after {
+		content: "";
+		position: absolute;
+		inset: calc(-0.55 * (var(--toggle-thumb-size)));
+	}
+	/* toggle */
+	&:enabled {
+		cursor: pointer;
+	}
+	&:disabled {
+		opacity: 0.4;
 	}
 }
 
@@ -166,7 +242,7 @@ option {
 
 /* labels */
 
-.form-field label {
+.form-field:not(:has(input[type=checkbox])) label {
 	position: absolute;
 	z-index: 1;
 	top: -0.5lh;
@@ -176,6 +252,11 @@ option {
 	font-size: calc(var(--label-font-size-ratio) * 1rem);
 	line-height: 1;
 	pointer-events: none;
+}
+
+.form-field:has(input[type=checkbox]) label {
+	cursor: pointer;
+	user-select: none;
 }
 
 /* color scheme */
