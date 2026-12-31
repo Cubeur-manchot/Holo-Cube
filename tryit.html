@@ -114,13 +114,13 @@
 							<div class="color-swatch"><input type="text" class="colorPicker" data-face="D" data-initial-color="yellow"></div>
 						</fieldset>
 						<h3 data-initial-letter="D">Drawing options</h3>
-						<div class="form-field">
-							<label for="view">View</label>
-							<select id="view">
-								<option value="plan" selected>Plan</option>
-								<option value="isometric">Isometric</option>
-							</select>
-						</div>
+						<fieldset id="view">
+							<legend>View</legend>
+							<div class="radio-switch">
+								<label><input type="radio" name="view" id="plan" value="plan" checked>Plan</label>
+								<label><input type="radio" name="view" id="isometric" value="isometric">Isometric</label>
+							</div>
+						</fieldset>
 						<fieldset id="image-dimensions">
 							<legend data-initial-letter="I">Image dimensions</legend>
 							<div class="form-field">
@@ -163,7 +163,7 @@
 							</select>
 						</div>
 						<div class="form-field">
-							<label for="inOutput">Include logs in output
+							<label>Include logs in output
 								<input type="checkbox" role="switch" id="inOutput">
 							</label>
 						</div>

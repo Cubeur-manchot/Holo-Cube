@@ -14,7 +14,7 @@ form > h3:not(:first-child) {
 
 /* fieldsets */
 
-fieldset {
+fieldset:has(input[type=number]) {
 	display: grid;
 	gap: var(--form-gap);
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -32,13 +32,19 @@ legend {
 
 /* fields */
 
-.form-field {
+.form-field, .radio-switch, #color-scheme {
+	/* number, select, textarea, radio */
 	--field-padding-inline: 1rem;
 	--field-padding-block: 0.5rem;
 	--field-border-radius: 10px;
+	/* number, select, textarea */
 	--label-padding-inline: 0.25rem;
 	--label-font-size-ratio: 0.75;
+	/* select */
 	--picker-padding: 0.25rem;
+}
+
+.form-field {
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -53,8 +59,7 @@ legend {
 textarea, input[type=number], select, ::picker(select) {
 	border: 1px solid;
 	border-radius: var(--field-border-radius);
-	padding-block: var(--field-padding-block);
-	padding-inline: var(--field-padding-inline);
+	padding: var(--field-padding-block) var(--field-padding-inline);
 	font: inherit;
 	color: inherit;
 	background-color: transparent;
@@ -150,6 +155,54 @@ input[type=checkbox][role=switch] {
 	}
 }
 
+/* radio switches */
+
+.radio-switch {
+	--radio-switch-outer-padding: 0.25rem;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	width: fit-content;
+	border-radius: var(--field-border-radius);
+	padding: var(--radio-switch-outer-padding);
+	background-color: alpha(from currentColor / 10%);
+	position: relative;
+	&::before { /* moving chip */
+		content: "";
+		position: absolute;
+		position-anchor: --checked-option;
+		inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+		border-radius: calc(var(--field-border-radius) / 2);
+		background-color: white;
+		box-shadow: 0 1px 5px alpha(from currentColor / 25%);
+		transition: inset 150ms;
+	}
+	& label {
+		position: relative;
+		padding: var(--field-padding-block) var(--field-padding-inline);
+		text-align: center;
+		&:has(:checked) {
+			anchor-name: --checked-option;
+		}
+	}
+	& input[type=radio] {
+		position: absolute;
+		inset: 0;
+		appearance: none;
+		color: inherit;
+		border-radius: calc(var(--field-border-radius) / 2);
+		&:focus-visible {
+			outline: 2px solid;
+			outline-offset: 0;
+		}
+		&:enabled {
+			cursor: pointer;
+		}
+	}
+}
+
+
+
 /* selects */
 
 select, ::picker(select) {
@@ -208,8 +261,7 @@ select {
 }
 
 optgroup legend {
-	padding-block: calc(var(--field-padding-block) - var(--picker-padding));
-	padding-inline: calc(var(--field-padding-inline) - var(--picker-padding));
+	padding: calc(var(--field-padding-block) - var(--picker-padding)) calc(var(--field-padding-inline) - var(--picker-padding));
 	cursor: not-allowed;
 }
 
@@ -267,7 +319,7 @@ option {
 .color-swatch {
 	width: 40px;
 	aspect-ratio: 1;
-	border-radius: 5px;
+	border-radius: calc(var(--field-border-radius) / 2);
 	overflow: hidden;
 	display: grid;
 	box-shadow:
