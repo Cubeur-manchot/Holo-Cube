@@ -39,8 +39,8 @@
 					<form id="instantiate-runner-form" autocomplete="off" novalidate>
 						<h3 data-initial-letter="P">Puzzle</h3>
 						<div class="form-field">
-							<label for="puzzleSize">Puzzle size</label>
-							<input type="number" id="puzzleSize" placeholder="Puzzle size is required" value="3" min="1" step="1" required>
+							<label for="puzzle-size">Puzzle size</label>
+							<input type="number" id="puzzle-size" placeholder="Puzzle size is required" value="3" min="1" step="1" required>
 						</div>
 						<div class="form-field">
 							<label for="stage">Stage</label>
@@ -106,12 +106,12 @@
 						</div>
 						<fieldset id="color-scheme">
 							<legend>Color scheme</legend>
-							<div class="color-swatch"><input type="text" class="colorPicker" data-face="U" data-initial-color="white"></div>
-							<div class="color-swatch"><input type="text" class="colorPicker" data-face="L" data-initial-color="orange"></div>
-							<div class="color-swatch"><input type="text" class="colorPicker" data-face="F" data-initial-color="green"></div>
-							<div class="color-swatch"><input type="text" class="colorPicker" data-face="R" data-initial-color="red"></div>
-							<div class="color-swatch"><input type="text" class="colorPicker" data-face="B" data-initial-color="blue"></div>
-							<div class="color-swatch"><input type="text" class="colorPicker" data-face="D" data-initial-color="yellow"></div>
+							<div class="color-swatch"><input type="text" class="color-picker" data-face="U" data-initial-color="white"></div>
+							<div class="color-swatch"><input type="text" class="color-picker" data-face="L" data-initial-color="orange"></div>
+							<div class="color-swatch"><input type="text" class="color-picker" data-face="F" data-initial-color="green"></div>
+							<div class="color-swatch"><input type="text" class="color-picker" data-face="R" data-initial-color="red"></div>
+							<div class="color-swatch"><input type="text" class="color-picker" data-face="B" data-initial-color="blue"></div>
+							<div class="color-swatch"><input type="text" class="color-picker" data-face="D" data-initial-color="yellow"></div>
 						</fieldset>
 						<h3 data-initial-letter="D">Drawing options</h3>
 						<fieldset id="view">
@@ -124,31 +124,31 @@
 						<fieldset id="image-dimensions">
 							<legend data-initial-letter="I">Image dimensions</legend>
 							<div class="form-field">
-								<label for="imageHeight">Height</label>
-								<input type="number" id="imageHeight" placeholder="px" value="100" min="0" step="any" required>
+								<label for="image-height">Height</label>
+								<input type="number" id="image-height" placeholder="px" value="100" min="0" step="any" required>
 							</div>
 							<div class="form-field">
-								<label for="imageWidth">Width</label>
-								<input type="number" id="imageWidth" placeholder="px" value="100" min="0" step="any" required>
+								<label for="image-width">Width</label>
+								<input type="number" id="image-width" placeholder="px" value="100" min="0" step="any" required>
 							</div>
 							<div class="form-field">
-								<label for="imageScale">Scale</label>
-								<input type="number" id="imageScale" placeholder="multiplier" value="1" min="0" step="any" required>
+								<label for="image-scale">Scale</label>
+								<input type="number" id="image-scale" placeholder="multiplier" value="1" min="0" step="any" required>
 							</div>
 						</fieldset>
 						<fieldset id="puzzle-dimensions">
 							<legend data-initial-letter="P">Puzzle dimensions</legend>
 							<div class="form-field">
-								<label for="puzzleHeight">Height</label>
-								<input type="number" id="puzzleHeight" placeholder="px" value="100" min="0" step="any" required>
+								<label for="puzzle-height">Height</label>
+								<input type="number" id="puzzle-height" placeholder="px" value="100" min="0" step="any" required>
 							</div>
 							<div class="form-field">
-								<label for="puzzleWidth">Width</label>
-								<input type="number" id="puzzleWidth" placeholder="px" value="100" min="0" step="any" required>
+								<label for="puzzle-width">Width</label>
+								<input type="number" id="puzzle-width" placeholder="px" value="100" min="0" step="any" required>
 							</div>
 							<div class="form-field">
-								<label for="puzzleScale">Scale</label>
-								<input type="number" id="puzzleScale" placeholder="multiplier" value="1" min="0" step="any" required>
+								<label for="puzzle-scale">Scale</label>
+								<input type="number" id="puzzle-scale" placeholder="multiplier" value="1" min="0" step="any" required>
 							</div>
 						</fieldset>
 						<h3 data-initial-letter="L">Logger</h3>
@@ -164,7 +164,7 @@
 						</div>
 						<div class="form-field">
 							<label>Include logs in output
-								<input type="checkbox" role="switch" id="inOutput">
+								<input type="checkbox" role="switch" id="in-output">
 							</label>
 						</div>
 					</form>
@@ -178,8 +178,8 @@
 				<div class="form-and-code">
 					<form id="run-sequences-form" autocomplete="off" novalidate>
 						<div class="form-field">
-							<label for="moveSequences">Move sequences</label>
-							<textarea id="moveSequences" placeholder="R U R' U'" data-initial-letter="R"></textarea>
+							<label for="move-sequences">Move sequences</label>
+							<textarea id="move-sequences" placeholder="R U R' U'" data-initial-letter="R"></textarea>
 						</div>
 					</form>
 					<div class="output-code">

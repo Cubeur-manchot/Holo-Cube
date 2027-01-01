@@ -358,7 +358,7 @@ option {
 	}
 }
 
-.colorPicker {
+.color-picker {
 	position: absolute;
 	inset: 0;
 	border-width: 0;

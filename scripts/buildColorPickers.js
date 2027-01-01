@@ -3,7 +3,7 @@ import {Color, ColorCollection} from "./holoCubeLoader.js";
 
 const colorSwatches = [...ColorCollection.aliases.values()].filter((_, index) => index % 2 === 0);
 
-const colorPickerInputs = document.querySelectorAll("input.colorPicker");
+const colorPickerInputs = document.querySelectorAll("input.color-picker");
 
 for (const input of colorPickerInputs) {
 	input.value = new Color(input.getAttribute("data-initial-color")).getRgbHex();
@@ -11,7 +11,7 @@ for (const input of colorPickerInputs) {
 
 Coloris.init();
 Coloris({
-	el: "input.colorPicker",
+	el: "input.color-picker",
 	alpha: true,
 	formatToggle: true,
 	swatches: colorSwatches

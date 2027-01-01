@@ -5,12 +5,12 @@ import highlighter from "./highlighter.js";
 const handleInstantiateRunnerFormChange = event => {
 };
 
-const moveSequences = document.getElementById("moveSequences");
+const moveSequencesField = document.getElementById("move-sequences");
 const runSequencesOutputCode = document.getElementById("run-sequences-form").closest(".form-and-code").querySelector(".output-code code");
 
 const handleRunSequencesFormChange = event => {
 	// get form values
-	const moveSequencesValue = moveSequences.value.split("\n");
+	const moveSequencesValue = moveSequencesField.value.split("\n");
 	// write code
 	const outputCode = `const result = runner.run(${JSON.stringify(moveSequencesValue.length === 1 ? moveSequencesValue[0] : moveSequencesValue)});`;
 	runSequencesOutputCode.textContent = outputCode;
