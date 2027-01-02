@@ -18,11 +18,22 @@ const handleRunSequencesFormChange = event => {
 	highlighter.highlightElement(runSequencesOutputCode);
 };
 
+/* form field cleaners */
+
+const forbiddenCharacters = /[^\d.,]/;
+const handleFieldBeforeInput = event => {
+	const field = event.target;
+	if (field.type === "number" && forbiddenCharacters.test(event.data ?? "")) {
+        event.preventDefault();
+    }
+};
+
 /* event listeners */
 
 document.addEventListener("submit", event => event.preventDefault());
 
 document.getElementById("instantiate-runner-form").addEventListener("change", handleInstantiateRunnerFormChange);
+instantiateRunnerForm.addEventListener("beforeinput", handleFieldBeforeInput);
 
 document.getElementById("run-sequences-form").addEventListener("change", handleRunSequencesFormChange);
 handleRunSequencesFormChange(); // set initial value before user updates
