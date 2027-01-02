@@ -2,11 +2,14 @@ import highlighter from "./highlighter.js";
 
 /* form change event handlers */
 
+const instantiateRunnerForm = document.getElementById("instantiate-runner-form");
 const handleInstantiateRunnerFormChange = event => {
 };
 
+const runSequencesForm = document.getElementById("run-sequences-form");
+
 const moveSequencesField = document.getElementById("move-sequences");
-const runSequencesOutputCode = document.getElementById("run-sequences-form").closest(".form-and-code").querySelector(".output-code code");
+const runSequencesOutputCode = runSequencesForm.closest(".form-and-code").querySelector(".output-code code");
 
 const handleRunSequencesFormChange = event => {
 	// get form values
@@ -32,8 +35,8 @@ const handleFieldBeforeInput = event => {
 
 document.addEventListener("submit", event => event.preventDefault());
 
-document.getElementById("instantiate-runner-form").addEventListener("change", handleInstantiateRunnerFormChange);
+runSequencesForm.addEventListener("change", handleRunSequencesFormChange);
+
 instantiateRunnerForm.addEventListener("beforeinput", handleFieldBeforeInput);
 
-document.getElementById("run-sequences-form").addEventListener("change", handleRunSequencesFormChange);
 handleRunSequencesFormChange(); // set initial value before user updates
