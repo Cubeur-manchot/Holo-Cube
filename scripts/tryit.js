@@ -39,4 +39,6 @@ runSequencesForm.addEventListener("change", handleRunSequencesFormChange);
 
 instantiateRunnerForm.addEventListener("beforeinput", handleFieldBeforeInput);
 
-handleRunSequencesFormChange(); // set initial value before user updates
+/* initial runs before user updates */
+
+handleRunSequencesFormChange();
