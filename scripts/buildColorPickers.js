@@ -6,7 +6,7 @@ const colorSwatches = [...ColorCollection.aliases.values()].filter((_, index) =>
 const colorPickerInputs = document.querySelectorAll("input.color-picker");
 
 for (const input of colorPickerInputs) {
-	input.value = new Color(input.getAttribute("data-initial-color")).getRgbHex();
+	input.value = new Color(input.defaultValue).getRgbHex();
 }
 
 Coloris.init();
