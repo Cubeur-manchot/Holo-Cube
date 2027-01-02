@@ -12,7 +12,7 @@ const handleRunSequencesFormChange = event => {
 	// get form values
 	const moveSequencesValue = moveSequencesField.value.split("\n");
 	// write code
-	const outputCode = `const result = runner.run(${JSON.stringify(moveSequencesValue.length === 1 ? moveSequencesValue[0] : moveSequencesValue)});`;
+	const outputCode = `const result = runner.run(${JSON.stringify(moveSequencesValue.length === 1 ? moveSequencesValue[0] : moveSequencesValue, null, 4)});`;
 	runSequencesOutputCode.textContent = outputCode;
 	delete runSequencesOutputCode.dataset.highlighted;
 	highlighter.highlightElement(runSequencesOutputCode);
